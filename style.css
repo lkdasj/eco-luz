@@ -1,0 +1,264 @@
+:root {
+  --bg: #f4f7fb;
+  --card: #ffffff;
+  --accent: #1f8ef1;
+  --muted: #666;
+  --maxw: 1100px; 
+}
+
+* {
+  box-sizing: border-box;
+  font-family: Inter, system-ui, Arial, sans-serif
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #111;
+}
+
+.header {
+  background: linear-gradient(90deg, #0b6bd6, #4fb3f7);
+  color: #fff;
+  padding: 24px;
+  text-align: center
+}
+
+.container {
+  max-width: var(--maxw);
+  margin: 20px auto;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card {
+  background: var(--card);
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(20, 30, 50, 0.06)
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 10px;
+}
+
+.row label {
+  font-size: 13px;
+  margin-bottom: 6px;
+  color: var(--muted)
+}
+
+.row input {
+  padding: 8px 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 14px
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px
+}
+
+button {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600
+}
+
+button.muted {
+  background: #e9eefb;
+  color: var(--muted);
+  border: 1px solid #d6e7ff
+}
+
+.table-wrap {
+  overflow: auto
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px
+}
+
+thead th {
+  padding: 8px;
+  border-bottom: 2px solid #f1f5f9;
+  text-align: left
+}
+
+tbody td {
+  padding: 8px;
+  border-bottom: 1px solid #f3f6fb
+}
+
+tfoot td {
+  padding: 8px;
+  font-weight: 700
+}
+
+.charts .chart-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px
+}
+
+.footer {
+  text-align: center;
+  padding: 12px;
+  color: #6b7280;
+  font-size: 13px
+}
+
+
+/* Vista compacta SOLO en PC */
+@media (min-width: 900px) {
+
+  .card {
+    width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 20px 28px;
+  }
+
+  table th, table td {
+    padding: 6px 10px;    /* filas más compactas */
+  }
+
+  h2 {
+    margin-top: 0;
+    margin-bottom: 10px;
+  }
+
+  .table-wrap {
+    max-height: none;
+  }
+}
+
+/* --- Adaptación completa para teléfonos --- */
+@media (max-width: 600px) {
+
+  body {
+    padding: 0;
+    margin: 0;
+  }
+
+  .container {
+    grid-template-columns: 1fr;        
+    padding: 0 8px;                   
+  }
+
+  .card {
+    padding: 12px;                  
+    border-radius: 10px;
+  }
+
+  h2 {
+    font-size: 18px;                 
+    margin-bottom: 10px;
+  }
+
+  table {
+    font-size: 13px;              
+    width: 100%;
+  }
+
+  table th, table td {
+    padding: 6px 4px;                
+    white-space: nowrap;              
+  }
+
+  .table-wrap {
+    overflow-x: auto;                 
+  }
+
+  button {
+    padding: 6px 10px;
+    font-size: 13px;
+    border-radius: 6px;
+  }
+
+  #appliance-form input {
+    font-size: 14px;
+    padding: 8px;
+  }
+
+  .actions {
+    flex-direction: column;            
+  }
+
+  .actions button {
+    width: 100%;
+  }
+}
+
+/* --- Adaptación especial para teléfonos muy pequeños (<400px) --- */
+@media (max-width: 400px) {
+
+  .card {
+    padding: 10px;
+    border-radius: 8px;
+  }
+
+  h2 {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+
+  table {
+    font-size: 12px;
+  }
+
+  table th, table td {
+    padding: 4px 3px;
+  }
+
+  button {
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+
+  #appliance-form input {
+    padding: 7px;
+    font-size: 13px;
+  }
+
+  .actions {
+    gap: 6px;
+  }
+
+  .actions button {
+    width: 100%;
+  }
+
+  .chart-row {
+    gap: 10px;
+  }
+
+  canvas {
+    max-height: 200px !important;
+  }
+}
+
+/* Simulación lineal */
+.linear-sim .sim-row{display:flex;gap:12px;flex-direction:column}
+.linear-sim .sim-left{flex:1}
+.linear-sim .sim-right{flex:1}
+.linear-sim .values-table-wrap{margin-top:8px;overflow:auto}
+#linear-values{width:100%;border-collapse:collapse}
+#linear-values th,#linear-values td{padding:6px;border:1px solid #f3f6fb;text-align:left}
+@media(min-width:900px){
+  .linear-sim .sim-row{flex-direction:row}
+}
+.sim-controls{margin-bottom:10px}
+.equation p{margin:6px 0;font-size:14px}

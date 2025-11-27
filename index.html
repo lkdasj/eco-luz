@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eco-Luz — Calculadora</title>
+  <link rel="icon" href="img/icono.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+  <header class="header">
+    <h1>Eco-Luz</h1>
+    <p class="subtitle">Consumo eléctrico mensual</p>
+  </header>
+
+  <main class="container">
+
+    <!--Agregar/listar aparato-->
+    <section class="card">
+      <h2>Agregar aparato</h2>
+      <form id="appliance-form">
+        <div class="row">
+          <label>Nombre</label>
+          <input id="name" required placeholder="Ej. Refrigerador">
+        </div>
+        <div class="row">
+          <label>Potencia (W)</label>
+          <input id="power" type="number" min="1" step="1" required>
+        </div>
+        <div class="row">
+          <label>Horas uso por día</label>
+          <input id="hours" type="number" min="0" step="0.1" required>
+        </div>
+        <div class="row">
+          <label>Tarifa (CLP / kWh)</label>
+          <input id="tariff" type="number" value="412">
+        </div>
+        <div class="actions">
+          <button type="submit">Agregar</button>
+          <button type="button" id="clear-btn" class="muted">Borrar todo</button>
+        </div>
+      </form>
+    </section>
+
+    <!--Lista de aparatos con el costo total-->
+    <section class="card">
+      <h2>Lista de aparatos</h2>
+      <div class="table-wrap">
+        <table id="appliance-table">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Pot (W)</th>
+              <th>h/día</th>
+              <th>Consumo kWh/mes</th>
+              <th>Costo CLP/mes</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3">Total</td>
+              <td id="total-kwh">0</td>
+              <td id="total-cost">0</td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- Función lineal -->
+    <section class="card charts">
+      <h2>Funciones Lineales por Aparato</h2>
+      <div id="charts-container"></div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <small>Eco-Luz — Proyecto para Funciones y Matrices.</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
